@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaPlay - Giochi online</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="brand" id="homeButton" aria-label="Torna alla home">
+        <span class="brand-mark">N</span>
+        <span>NovaPlay</span>
+      </button>
+      <nav class="nav">
+        <button class="nav-link active" data-view="discover">Scopri</button>
+        <button class="nav-link" data-view="leaderboard">Classifica</button>
+      </nav>
+      <div class="profile">
+        <div class="wallet"><span>★</span> <strong id="coinCount">1,240</strong></div>
+        <button class="avatar" id="avatarButton" aria-label="Profilo">A</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="discover view active" id="discoverView">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">ESPERIENZE IN TENDENZA</p>
+            <h1>Gioca. Sfida. Diventa il migliore.</h1>
+          </div>
+          <button class="primary" id="randomGame">Gioco casuale</button>
+        </div>
+
+        <div class="section-heading">
+          <h2>Giochi popolari</h2>
+          <span id="onlineCount">4.832 giocatori online</span>
+        </div>
+        <div class="game-grid" id="gameGrid"></div>
+
+        <div class="section-heading">
+          <h2>I tuoi preferiti</h2>
+        </div>
+        <div class="game-grid compact" id="favoritesGrid"></div>
+      </section>
+
+      <section class="leaderboard view" id="leaderboardView">
+        <div class="leader-head">
+          <div>
+            <p class="eyebrow">SFIDE GLOBALI</p>
+            <h1>Classifica mondiale</h1>
+          </div>
+          <select id="periodSelect" aria-label="Periodo classifica">
+            <option value="week">Questa settimana</option>
+            <option value="month">Questo mese</option>
+            <option value="all">Sempre</option>
+          </select>
+        </div>
+        <div class="podium" id="podium"></div>
+        <div class="ranking-card">
+          <div class="ranking-row heading">
+            <span>Posizione</span><span>Giocatore</span><span>Punti</span>
+          </div>
+          <div id="rankingRows"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="gameDialog">
+      <div class="game-shell">
+        <div class="game-top">
+          <div>
+            <p class="eyebrow" id="gameCategory">MINIGAME</p>
+            <h2 id="gameTitle">Gioco</h2>
+          </div>
+          <button class="close-button" id="closeGame" aria-label="Chiudi">×</button>
+        </div>
+        <div class="game-stage" id="gameStage">
+          <canvas id="gameCanvas" width="800" height="480"></canvas>
+          <div class="game-overlay" id="gameOverlay">
+            <h3 id="overlayTitle">Pronto?</h3>
+            <p id="overlayText">Completa la sfida per guadagnare punti.</p>
+            <button class="primary" id="startGame">Gioca</button>
+          </div>
+        </div>
+        <div class="game-stats">
+          <div><span>Punteggio</span><strong id="scoreValue">0</strong></div>
+          <div><span>Tempo</span><strong id="timeValue">30.0</strong></div>
+          <button class="primary" id="pauseGame">Pausa</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
